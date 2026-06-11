@@ -1,0 +1,24 @@
+@model BiletSatis.Models.Sanatci
+@{ ViewData["Title"] = "Sanatci Ekle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-plus-circle me-2 text-purple"></i>Yeni Sanatci</h2>
+    <div class="card card-entertainment p-4">
+        <form asp-action="Create">
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label fw-bold"></label>
+                <input asp-for="Ad" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label asp-for="Brans" class="form-label fw-bold"></label>
+                <input asp-for="Brans" class="form-control" placeholder="Sarkici, Komedyen, Tiyatro...">
+            </div>
+            <div class="mb-3">
+                <label asp-for="ResimUrl" class="form-label fw-bold">Resim URL</label>
+                <input asp-for="ResimUrl" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-entertainment">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

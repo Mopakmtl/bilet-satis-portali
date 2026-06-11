@@ -1,0 +1,57 @@
+@model IEnumerable<BiletSatis.Models.Etkinlik>
+@{ ViewData["Title"] = "Ana Sayfa"; }
+
+<div class="hero-entertainment animate-fade">
+    <div class="container text-center position-relative">
+        <h1 class="display-4 fw-800"><i class="bi bi-ticket-perforated-fill me-2"></i>Bilet Satis</h1>
+        <p class="lead mb-0">Unutulmaz etkinlikler icin biletinizi simdi alin</p>
+    </div>
+</div>
+
+<div class="container">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success animate-slide">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger animate-slide">@TempData["Error"]</div>
+    }
+
+    <h2 class="section-title"><i class="bi bi-calendar-event-fill me-2 text-purple"></i>Yaklasan Etkinlikler</h2>
+    <div class="row">
+        @foreach (var etkinlik in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card card-entertainment animate-slide h-100">
+                    <img src="https://via.placeholder.com/600x300/6a1b9a/ffffff?text=@etkinlik.Ad" class="event-img" alt="">
+                    <div class="card-body">
+                        <h5 class="fw-bold">@etkinlik.Ad</h5>
+                        <p class="text-muted small"><i class="bi bi-person-fill me-1"></i>@etkinlik.Sanatci?.Ad</p>
+                        <p class="text-muted small"><i class="bi bi-geo-alt me-1"></i>@etkinlik.Mekan</p>
+                        <p class="text-muted small"><i class="bi bi-clock me-1"></i>@etkinlik.Tarih.ToShortDateString()</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">@etkinlik.Fiyat.ToString("C2")</span>
+                            <span class="badge @(etkinlik.KalanKoltuk > 0 ? "bg-success" : "bg-danger")">@etkinlik.KalanKoltuk Kaldi</span>
+                        </div>
+                        <div class="mt-3 d-flex gap-2">
+                            <a asp-controller="Etkinlik" asp-action="Details" asp-route-id="@etkinlik.Id" class="btn btn-entertainment-outline btn-sm flex-grow-1"><i class="bi bi-info-circle"></i> Detay</a>
+                            @if (etkinlik.KalanKoltuk > 0)
+                            {
+                                <a asp-controller="Bilet" asp-action="SatinAl" asp-route-id="@etkinlik.Id" class="btn btn-entertainment btn-sm"><i class="bi bi-cart-check"></i> Satin Al</a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary btn-sm" disabled><i class="bi bi-x-circle"></i> Tukendi</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">Yaklasan etkinlik bulunmamaktadir.</div>
+    }
+</div>

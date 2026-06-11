@@ -1,0 +1,15 @@
+@model BiletSatis.Models.Etkinlik
+@{ ViewData["Title"] = "Etkinlik Sil"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Etkinlik Sil</h2>
+    <div class="card card-entertainment p-4 text-center">
+        <h4>@Model.Ad etkinligi silinecek. Emin misiniz?</h4>
+        <p class="text-muted">@Model.Sanatci?.Ad - @Model.Tarih.ToShortDateString() - @Model.Mekan</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id">
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

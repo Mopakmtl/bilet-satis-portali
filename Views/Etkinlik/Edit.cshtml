@@ -1,0 +1,42 @@
+@model BiletSatis.Models.Etkinlik
+@{ ViewData["Title"] = "Etkinlik Duzenle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-pencil me-2 text-warning"></i>Etkinlik Duzenle</h2>
+    <div class="card card-entertainment p-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id">
+            <input type="hidden" asp-for="KalanKoltuk">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Ad" class="form-label fw-bold"></label>
+                    <input asp-for="Ad" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SanatciId" class="form-label fw-bold">Sanatci</label>
+                    <select asp-for="SanatciId" class="form-select" asp-items='new SelectList(ViewBag.Sanatcilar, "Id", "Ad")'></select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Tarih" class="form-label fw-bold"></label>
+                    <input asp-for="Tarih" class="form-control" type="datetime-local">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Mekan" class="form-label fw-bold"></label>
+                    <input asp-for="Mekan" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Fiyat" class="form-label fw-bold"></label>
+                    <input asp-for="Fiyat" class="form-control" type="number" step="0.01">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Aciklama" class="form-label fw-bold"></label>
+                <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-entertainment">Guncelle</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

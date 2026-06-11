@@ -1,0 +1,45 @@
+@model IEnumerable<BiletSatis.Models.Bilet>
+@{ ViewData["Title"] = "Biletlerim"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-ticket-fill me-2 text-purple"></i>Biletlerim</h2>
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var bilet in Model)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card ticket-card animate-slide">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="fw-bold">@bilet.Etkinlik?.Ad</h5>
+                                    <p class="mb-1"><i class="bi bi-person-fill me-1"></i>@bilet.Etkinlik?.Sanatci?.Ad</p>
+                                    <p class="mb-1"><i class="bi bi-calendar me-1"></i>@bilet.Etkinlik?.Tarih.ToShortDateString()</p>
+                                    <p class="mb-1"><i class="bi bi-geo-alt me-1"></i>@bilet.Etkinlik?.Mekan</p>
+                                    <p class="mb-1"><strong>Koltuk No:</strong> @bilet.KoltukNo</p>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">@bilet.AlisTarihi.ToShortDateString()</small>
+                                </div>
+                            </div>
+                            <div class="barcode-box mt-2">
+                                <small class="text-muted d-block">Barkod</small>
+                                <div class="barcode-bars"></div>
+                                <strong class="text-purple">@bilet.BenzersizBarkod</strong>
+                            </div>
+                            <a asp-action="BiletDetay" asp-route-id="@bilet.Id" class="btn btn-entertainment-outline btn-sm mt-2 w-100"><i class="bi bi-eye me-1"></i>Bilet Detay</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-ticket fs-1 d-block mb-2"></i>
+            Hen&uuml;z biletiniz yok. <a asp-controller="Home" asp-action="Index" class="fw-bold">Etkinliklere goz atin</a>
+        </div>
+    }
+</div>

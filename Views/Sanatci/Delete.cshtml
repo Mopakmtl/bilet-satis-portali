@@ -1,0 +1,14 @@
+@model BiletSatis.Models.Sanatci
+@{ ViewData["Title"] = "Sanatci Sil"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Sanatci Sil</h2>
+    <div class="card card-entertainment p-4 text-center">
+        <h4>@Model.Ad silinecek. Emin misiniz?</h4>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id">
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

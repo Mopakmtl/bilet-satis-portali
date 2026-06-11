@@ -1,0 +1,31 @@
+@model BiletSatis.Models.Kullanici
+@{ ViewData["Title"] = "Kayit Ol"; }
+
+<div class="container py-5 animate-fade">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card card-entertainment p-4">
+                <h2 class="text-center fw-bold mb-4"><i class="bi bi-person-plus me-2 text-purple"></i>Kayit Ol</h2>
+                <form asp-action="Register">
+                    <div class="mb-3">
+                        <label asp-for="AdSoyad" class="form-label fw-bold"></label>
+                        <input asp-for="AdSoyad" class="form-control">
+                        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-bold"></label>
+                        <input asp-for="Email" class="form-control" type="email">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Sifre" class="form-label fw-bold"></label>
+                        <input asp-for="Sifre" class="form-control" type="password">
+                        <span asp-validation-for="Sifre" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-entertainment w-100">Kayit Ol</button>
+                </form>
+                <p class="text-center mt-3">Hesabiniz var mi? <a asp-action="Login" class="fw-bold">Giris</a></p>
+            </div>
+        </div>
+    </div>
+</div>
